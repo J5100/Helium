@@ -57,7 +57,7 @@ jobs:
           lipo -thin arm64 "$APP/Helium" -output "$APP/Helium.thin"
           mv "$APP/Helium.thin" "$APP/Helium"
           cp "$GITHUB_WORKSPACE/Helium/weatherfix/HeliumWeatherFix.dylib" "$APP/HeliumWeatherFix.dylib"
-          python3 -m pip install --user lief
+          python3 -m pip install --user --break-system-packages lief
           python3 "$GITHUB_WORKSPACE/Helium/weatherfix/inject_dylib.py" "$APP/Helium" HeliumWeatherFix.dylib "$APP/Helium.injected"
           mv "$APP/Helium.injected" "$APP/Helium"
           codesign --force --sign - --entitlements "$GITHUB_WORKSPACE/Helium/ent.plist" "$APP/Helium"
