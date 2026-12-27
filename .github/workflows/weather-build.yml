@@ -32,6 +32,10 @@ jobs:
           rm -rf "$GITHUB_WORKSPACE/theos/sdks"
           echo "THEOS=$GITHUB_WORKSPACE/theos" >> "$GITHUB_ENV"
           git clone --depth 1 https://github.com/theos/sdks "$GITHUB_WORKSPACE/theos/sdks"
+          SDK_PATH="$(xcrun --sdk iphoneos --show-sdk-path)"
+          SDK_VER="$(xcrun --sdk iphoneos --show-sdk-version)"
+          ln -sfn "$SDK_PATH" "$GITHUB_WORKSPACE/theos/sdks/iPhoneOS${SDK_VER}.sdk"
+          echo "Using Xcode iPhoneOS SDK ${SDK_VER}: ${SDK_PATH}"
 
       - name: Build Helium
         run: |
