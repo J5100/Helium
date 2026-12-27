@@ -386,7 +386,7 @@ static NSString *UserAgent = @"Mozilla/5.0 (iPhone; U; CPU iPhone OS 4_3_3 like 
 -(NSString *)humidity:(BOOL) withSymbol {
     NSString *humidityString = nil;
     if (self.now && [self.now[@"code"] isEqualToString:@"200"]) {
-        humidityString = [NSString stringWithFormat:withSymbol ? @"%.0f%%" : @"%.0f", getDoubleFromDictKey(self.now[@"now"], @"humidity", nil)];
+        humidityString = [NSString stringWithFormat:withSymbol ? @"%.0f%%" : @"%.0f", getDoubleFromDictKey(self.now[@"now"], @"humidity", 0.0)];
     }
 	return humidityString ?: @"--";
 }
@@ -466,7 +466,7 @@ static NSString *UserAgent = @"Mozilla/5.0 (iPhone; U; CPU iPhone OS 4_3_3 like 
 	if (self.hourly && [self.hourly[@"code"] isEqualToString:@"200"]) {
         NSArray *hourlyForecasts = self.hourly[@"hourly"];
         if (hourlyForecasts != nil && hourlyForecasts.count > 0) {
-            precipitationString = [NSString stringWithFormat:withSymbol ? @"%.0f%%" : @"%.0f", getDoubleFromDictKey([hourlyForecasts firstObject], @"pop", nil)];
+            precipitationString = [NSString stringWithFormat:withSymbol ? @"%.0f%%" : @"%.0f", getDoubleFromDictKey([hourlyForecasts firstObject], @"pop", 0.0)];
         }
     } else {
         precipitationString = @"--";

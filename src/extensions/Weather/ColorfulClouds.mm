@@ -399,7 +399,7 @@ static NSString *UserAgent = @"Mozilla/5.0 (iPhone; U; CPU iPhone OS 4_3_3 like 
 	if (self.weatherData && [self.weatherData[@"status"] isEqualToString:@"ok"]) {
         NSArray *hourlyForecasts = self.weatherData[@"result"][@"hourly"][@"precipitation"];
         if (hourlyForecasts != nil && hourlyForecasts.count > 0) {
-            precipitationString = [NSString stringWithFormat:withSymbol ? @"%.0f%%" : @"%.0f", getDoubleFromDictKey([hourlyForecasts firstObject], @"probability", nil)];
+            precipitationString = [NSString stringWithFormat:withSymbol ? @"%.0f%%" : @"%.0f", getDoubleFromDictKey([hourlyForecasts firstObject], @"probability", 0.0)];
         }
     } else {
         precipitationString = @"--";
