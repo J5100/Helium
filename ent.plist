@@ -32,8 +32,6 @@
 	<true/>
 	<key>com.apple.coreaudio.register-internal-aus</key>
 	<true/>
-	<key>com.apple.developer.ubiquity-kvstore-identifier</key>
-	<string>com.leemin.helium</string>
 	<key>com.apple.diagnosticd.diagnostic</key>
 	<true/>
 	<key>com.apple.frontboard.debugapplications</key>
@@ -143,10 +141,6 @@
 		<string>com.apple.purplebuddy</string>
 		<string>com.apple.uikitservices.userInterfaceStyleMode</string>
 	</array>
-	<key>com.apple.security.exception.shared-preference.read-write</key>
-	<array>
-		<string>com.apple.assistant.logging</string>
-	</array>
 	<key>com.apple.security.iokit-user-client-class</key>
 	<array>
 		<string>IOSurfaceRootUserClient</string>
@@ -195,6 +189,7 @@
 	</array>
 	<key>com.apple.security.exception.shared-preference.read-write</key>
 	<array>
+		<string>com.apple.assistant.logging</string>
 		<string>com.apple.weather</string>
 		<string>com.apple.weather.internal</string>
 	</array>
