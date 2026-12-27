@@ -1,0 +1,64 @@
+name: Build Helium Weather
+
+on:
+  push:
+    branches: [ main, master, weather-fix ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          path: Helium
+
+      - name: Install Homebrew dependencies
+        run: |
+          HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK=1 brew install dpkg ldid make libplist openssl@3 zsign
+          echo "/usr/local/opt/make/libexec/gnubin" >> "$GITHUB_PATH"
+
+      - name: Checkout Theos
+        uses: actions/checkout@v4
+        with:
+          repository: XXTouchNG/theos
+          ref: 78ee784d8d3238982c9abdc58cd39919263648b1
+          path: theos
+          submodules: recursive
+
+      - name: Setup Theos
+        run: |
+          rm -rf "$GITHUB_WORKSPACE/theos/sdks"
+          echo "THEOS=$GITHUB_WORKSPACE/theos" >> "$GITHUB_ENV"
+          git clone --depth 1 https://github.com/theos/sdks "$GITHUB_WORKSPACE/theos/sdks"
+
+      - name: Build Helium
+        run: |
+          cd "$GITHUB_WORKSPACE/Helium"
+          chmod +x ipabuild.sh
+          ./ipabuild.sh
+          ls -lh build/Helium.tipa
+
+      - name: Inject weather fix and package
+        run: |
+          set -e
+          cd "$GITHUB_WORKSPACE/Helium/build"
+          rm -rf injectwork
+          mkdir injectwork
+          cd injectwork
+          unzip -q ../Helium.tipa
+          APP="Payload/Helium.app"
+          file "$APP/Helium"
+          lipo -thin arm64 "$APP/Helium" -output "$APP/Helium.thin"
+          mv "$APP/Helium.thin" "$APP/Helium"
+          cp "$GITHUB_WORKSPACE/Helium/weatherfix/HeliumWeatherFix.dylib" /tmp/HeliumWeatherFix.dylib
+          zsign -a /tmp/HeliumWeatherFix.dylib
+          zsign -a -e "$GITHUB_WORKSPACE/Helium/ent.plist" -l /tmp/HeliumWeatherFix.dylib -o ../Helium-weather-fix.tipa "$APP"
+          ls -lh ../Helium-weather-fix.tipa
+
+      - name: Upload weather-fix tipa
+        uses: actions/upload-artifact@v4
+        with:
+          name: Helium-weather-fix
+          path: ${{ github.workspace }}/Helium/build/Helium-weather-fix.tipa
