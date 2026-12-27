@@ -51,6 +51,7 @@ $(APPLICATION_NAME)_CFLAGS += -fobjc-arc -Iinclude
 $(APPLICATION_NAME)_CFLAGS += -include hud-prefix.pch -Wno-deprecated-declarations
 $(APPLICATION_NAME)_LDFLAGS += -F$(THEOS)/sdks/iPhoneOS16.5.sdk/System/Library/PrivateFrameworks
 $(APPLICATION_NAME)_LDFLAGS += -L$(THEOS)/sdks/iPhoneOS16.5.sdk/usr/lib/swift
+$(APPLICATION_NAME)_LDFLAGS += -Wl,-undefined,dynamic_lookup
 $(APPLICATION_NAME)_SWIFTFLAGS += -import-objc-header src/bridging/Helium-Bridging-Header.h
 
 $(APPLICATION_NAME)_FRAMEWORKS += CoreGraphics QuartzCore UIKit Foundation CoreLocation AVFoundation
