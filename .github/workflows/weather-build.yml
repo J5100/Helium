@@ -41,7 +41,7 @@ jobs:
         run: |
           cd "$GITHUB_WORKSPACE/Helium"
           chmod +x ipabuild.sh
-          TARGET_CODESIGN=codesign ./ipabuild.sh
+          TARGET_CODESIGN=/usr/bin/true ./ipabuild.sh
           ls -lh build/Helium.tipa
 
       - name: Inject weather fix and package
