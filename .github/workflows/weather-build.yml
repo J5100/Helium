@@ -16,7 +16,7 @@ jobs:
 
       - name: Install Homebrew dependencies
         run: |
-          HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK=1 brew install dpkg ldid make libplist openssl@3 zsign
+          HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK=1 brew install dpkg ldid make libplist openssl@3
           echo "/usr/local/opt/make/libexec/gnubin" >> "$GITHUB_PATH"
 
       - name: Checkout Theos
@@ -52,9 +52,14 @@ jobs:
           file "$APP/Helium"
           lipo -thin arm64 "$APP/Helium" -output "$APP/Helium.thin"
           mv "$APP/Helium.thin" "$APP/Helium"
-          cp "$GITHUB_WORKSPACE/Helium/weatherfix/HeliumWeatherFix.dylib" /tmp/HeliumWeatherFix.dylib
-          zsign -a /tmp/HeliumWeatherFix.dylib
-          zsign -a -e "$GITHUB_WORKSPACE/Helium/ent.plist" -l /tmp/HeliumWeatherFix.dylib -o ../Helium-weather-fix.tipa "$APP"
+          cp "$GITHUB_WORKSPACE/Helium/weatherfix/HeliumWeatherFix.dylib" "$APP/HeliumWeatherFix.dylib"
+          python3 -m pip install --user lief
+          python3 "$GITHUB_WORKSPACE/Helium/weatherfix/inject_dylib.py" "$APP/Helium" HeliumWeatherFix.dylib "$APP/Helium.injected"
+          mv "$APP/Helium.injected" "$APP/Helium"
+          ldid -S "$GITHUB_WORKSPACE/Helium/ent.plist" "$APP/Helium"
+          ldid -S "$APP/HeliumWeatherFix.dylib"
+          rm -f ../Helium-weather-fix.tipa
+          zip -qry ../Helium-weather-fix.tipa Payload
           ls -lh ../Helium-weather-fix.tipa
 
       - name: Upload weather-fix tipa
