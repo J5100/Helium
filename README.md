@@ -1,6 +1,6 @@
 # Helium 天气改版
 
-基于 Helium 3.2.6，App 版本 1.0.0。天气数据改读中央气象台，天气地址支持离线搜索。
+基于 Helium 3.2.6，App 内显示版本 3.3。天气数据改读中央气象台，天气地址支持离线搜索。
 
 ![Helium 1.0.0 设置页](image/4.png)
 
@@ -15,7 +15,7 @@
 
 ## 安装
 
-1. 从 [Releases](https://github.com/pujie5200/Helium/releases/latest) 下载 v1.0.0 安装包。
+1. 从 [Releases](https://github.com/J5100/Helium/releases/latest) 下载 v1.0.0 安装包。
 2. 用 TrollStore 安装或覆盖安装。
 3. 打开 Helium → 设置 → 底部「天气地址」，搜索并选择所在省/市/区县。
 4. 覆盖安装后重新打开 Helium；若未生效，注销一次再打开。
@@ -24,6 +24,7 @@
 
 - 需 TrollStore 或越狱环境；其他系统版本未逐一测试。
 - 本项目是基于 Helium 3.2.6 的**非官方修改版**，按原仓库 GPL-3.0 许可证分发；与原版作者及 Apple 官方无关，原作者未对本修改版背书。
+- App 内显示版本为 3.3；GitHub Release 标签沿用 v1.0.0。
 
 ## 源码
 
@@ -32,4 +33,4 @@
 
 ## 致谢
 
-原版 Helium：[LeminLimez](https://github.com/leminlimez)。原版致谢：[Lessica](https://github.com/Lessica/TrollSpeed)、[Fuuko](https://github.com/AsakuraFuuko)、[BomberFish](https://github.com/BomberFish)、[Cowabunga](https://github.com/leminlimez/Cowabunga)。天气改版：[pujie5200](https://github.com/pujie5200/Helium)。
+原版 Helium：[LeminLimez](https://github.com/leminlimez)。原版致谢：[Lessica](https://github.com/Lessica/TrollSpeed)、[Fuuko](https://github.com/AsakuraFuuko)、[BomberFish](https://github.com/BomberFish)、[Cowabunga](https://github.com/leminlimez/Cowabunga)。天气改版：[J5100](https://github.com/J5100/Helium)。

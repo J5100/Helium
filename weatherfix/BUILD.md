@@ -3,7 +3,7 @@
 ## 基础
 
 - 主程序：Helium 3.2.6（[LeminLimez/Helium](https://github.com/LeminLimez/Helium) 的上游代码，[AsakuraFuuko/Helium](https://github.com/AsakuraFuuko/Helium) 的 `weatherapi` 快照 `2348402fe9fd2e8a330cfd7a9d67798c4426776e`，GPL-3.0）。
-- 1.0.0 发布包以 Helium 3.2.6 的可运行包为底，替换 `Payload/Helium.app/HeliumWeatherFix.dylib`，并将 `Info.plist` 的版本字段改为 1.0.0。
+- 1.0.0 发布包以 Helium 3.2.6 的可运行包为底，替换 `Payload/Helium.app/HeliumWeatherFix.dylib`，并将 App 内显示版本设为 3.3（GitHub Release 标签为 v1.0.0）。
 - 主程序未重新编译；v1.0.0 的运行时改动主要来自下面的三个 Objective-C 源文件。
 
 ## 源码
@@ -43,7 +43,7 @@ zsign -a HeliumWeatherFix.dylib
 ## 组装与签名
 
 1. 将 `HeliumWeatherFix.dylib` 放入基础包的 `Payload/Helium.app/`。
-2. 用 `release/v1.0.0/resources/Info.plist`（版本 1.0.0）覆盖同名文件，并覆盖其中的中英文 `Localizable.strings`。
+2. 用 `release/v1.0.0/resources/Info.plist`（App 内显示版本 3.3）覆盖同名文件，并覆盖其中的中英文 `Localizable.strings`。
 3. 用 `release/v1.0.0/entitlements.plist` 重签整个 App：
 
 ```sh

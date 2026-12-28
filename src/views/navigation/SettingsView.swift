@@ -150,7 +150,7 @@ struct SettingsView: View {
                     LinkCell(imageName: "lessica", url: "https://github.com/Lessica/TrollSpeed", title: "Lessica", contribution: NSLocalizedString("TrollSpeed & Assistive Touch Logic", comment: "lessica's contribution"), circle: true)
                     LinkCell(imageName: "fuuko", url: "https://github.com/AsakuraFuuko", title: "Fuuko", contribution: NSLocalizedString("Modder", comment: "Fuuko's contribution"), imageInBundle: true, circle: true)
                     LinkCell(imageName: "bomberfish", url: "https://github.com/BomberFish", title: "BomberFish", contribution: NSLocalizedString("UI improvements", comment: "BomberFish's contribution"), imageInBundle: true, circle: true)
-                    LinkCell(imageName: "pujie5200", url: "https://github.com/pujie5200/Helium", title: "pujie5200", contribution: NSLocalizedString("Weather Modder", comment: "pujie5200's contribution"), imageInBundle: true, circle: true)
+                    LinkCell(imageName: "j5100", url: "https://github.com/J5100/Helium", title: "J5100", contribution: NSLocalizedString("Weather Modder", comment: "J5100's contribution"), imageInBundle: true, circle: true)
                 } header: {
                     Label(NSLocalizedString("Credits", comment:""), systemImage: "wrench.and.screwdriver")
                 }

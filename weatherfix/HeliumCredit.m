@@ -1,4 +1,4 @@
-// Visible attribution for pujie5200 + manual weather-address selector.
+// Visible attribution for J5100 + manual weather-address selector.
 #import <UIKit/UIKit.h>
 #import <CoreLocation/CoreLocation.h>
 #import <objc/runtime.h>
@@ -160,7 +160,7 @@ static void HFCreditRefreshTitle(void) {
     [vc presentViewController:share animated:YES completion:nil];
 }
 - (void)openAuthorLink {
-    NSURL *url = [NSURL URLWithString:@"https://github.com/pujie5200/Helium"];
+    NSURL *url = [NSURL URLWithString:@"https://github.com/J5100/Helium"];
     if (!url) return;
     [[UIApplication sharedApplication] openURL:url options:@{} completionHandler:nil];
 }
@@ -182,7 +182,7 @@ static void HFCreditLayout(UITabBarController *tab) {
         card.backgroundColor = [UIColor secondarySystemGroupedBackgroundColor];
         card.layer.cornerRadius = 12.0;
         card.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleTopMargin;
-        NSString *path = [[NSBundle mainBundle] pathForResource:@"pujie5200" ofType:@"png" inDirectory:@"credits"];
+        NSString *path = [[NSBundle mainBundle] pathForResource:@"j5100" ofType:@"png" inDirectory:@"credits"];
         UIImage *avatar = path ? [UIImage imageWithContentsOfFile:path] : [UIImage systemImageNamed:@"person.crop.circle.fill"];
         UIImageView *iv = [[UIImageView alloc] initWithImage:avatar];
         iv.frame = CGRectMake(14, 10, 44, 44);
@@ -191,7 +191,7 @@ static void HFCreditLayout(UITabBarController *tab) {
         iv.layer.masksToBounds = YES;
         [card addSubview:iv];
         UILabel *name = [[UILabel alloc] initWithFrame:CGRectMake(70, 8, 240, 24)];
-        name.text = @"pujie5200";
+        name.text = @"J5100";
         name.font = [UIFont systemFontOfSize:18.0 weight:UIFontWeightSemibold];
         name.textColor = [UIColor systemBlueColor];
         [card addSubview:name];
@@ -223,7 +223,7 @@ static void HFCreditLayout(UITabBarController *tab) {
         b.contentHorizontalAlignment = UIControlContentHorizontalAlignmentLeft;
         b.contentEdgeInsets = UIEdgeInsetsMake(0, 14, 0, 14);
         b.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleTopMargin;
-        [b setTitle:@"pujie5200/修改者/天气定位" forState:UIControlStateNormal];
+        [b setTitle:@"J5100/修改者/天气定位" forState:UIControlStateNormal];
         [b addTarget:[HFManualWeatherHandler shared] action:@selector(openAuthorLink) forControlEvents:UIControlEventTouchUpInside];
         HFAuthorButton = b;
         [tab.view insertSubview:b aboveSubview:tab.tabBar];
