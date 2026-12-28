@@ -24,7 +24,7 @@ struct WidgetPreferencesView: View {
     @State var timeFormat: Int = 0
     @State var showPercentage: Bool = true
     @State var filledSymbol: Bool = true
-    @State var weatherFormat: String = "{i}{n}{lt}°~{ht}°({t}°,{bt}°)💧{h}%"
+    @State var weatherFormat: String = "{l}{i}{n}{ts}({lts}~{hts})[湿度{h}%][{pg}]"
     @State var weatherProvider: Int = 0
     @State var useMetric: Int = 0
     @State var location: String = "116.40,39.90"
@@ -222,7 +222,7 @@ struct WidgetPreferencesView: View {
                                 .foregroundColor(.primary)
                                 .bold()
                                 .frame(maxWidth: .infinity, alignment: .leading)
-                            TextField("{i}{n}{lt}°~{ht}°({t}°,{bt}°)💧{h}%", text: $weatherFormat.onChange { _ in
+                            TextField("{l}{i}{n}{ts}({lts}~{hts})[湿度{h}%][{pg}]", text: $weatherFormat.onChange { _ in
                                 modified = true
                             })
                             .textFieldStyle(RoundedBorderTextFieldStyle())

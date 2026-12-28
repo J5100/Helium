@@ -387,7 +387,7 @@ void formatParsedInfo(NSDictionary *parsedInfo, NSInteger parsedID, NSMutableAtt
         case 9:
             {
                 // Weather
-                NSString *format = [parsedInfo valueForKey:@"format"] ?: @"{i}{n}{lt}°~{ht}°({t}°,{bt}°)💧{h}%";
+                NSString *format = [parsedInfo valueForKey:@"format"] ?: @"{l}{i}{n}{ts}({lts}~{hts})[湿度{h}%][{pg}]";
                 NSDictionary *weatherData = nil;
                 BOOL useFahrenheit = [parsedInfo valueForKey:@"useFahrenheit"] ? [[parsedInfo valueForKey:@"useFahrenheit"] boolValue] : NO;
                 BOOL useMetric = [parsedInfo valueForKey:@"useMetric"] ? [[parsedInfo valueForKey:@"useMetric"] boolValue] : NO;
